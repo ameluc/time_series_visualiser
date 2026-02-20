@@ -8,7 +8,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-10
- Version : 0.7.5
+ Version : 1.0.0
 """
 
 import matplotlib.pyplot as plt
@@ -133,5 +133,70 @@ def draw_bar_plot():
     ax.set_ylabel("Average Page Views")
     ax.legend().set_title("Months")
     fig.savefig("bar_plot.png")
+
+    return fig
+
+def draw_box_plot():
+    """
+     This function draws a box plot
+     after making some adjustment to the data.
+
+     Returns
+     -------
+         A visualisation figure
+    """
+
+    df_box = df.copy()
+
+    df_box["month"] = df_box["month"].replace(MONTHS_NUM, MONTHS_LITT_FULL)
+    df_box["month"] = df_box["month"].astype(
+        pd.CategoricalDtype(categories=MONTHS_LITT_SRT, ordered=True)
+    )
+    # df_box.reset_index(inplace=True)
+    # df_box["year"] = [d.year for d in df_box.date]
+    # df_box["month"] = [d.strftime("%b") for d in df_box.date]
+
+    fig, ax = plt.subplots(1, 2, figsize=(24, 6), linewidth=0.3)
+
+    sns.boxplot(
+        df,
+        # palette=palette,
+        x="year",
+        y="value",
+        hue="year",
+        legend=False,
+        width=0.8,
+        fliersize=6,
+        linewidth=0.5,
+        ax=ax[0]
+    )
+    sns.boxplot(
+        df,
+        palette=PALETTE,
+        x="month",
+        y="value",
+        # hue="month",
+        legend=False,
+        fliersize=6,
+        width=0.6,
+        # gap=2,
+        linewidth=0.5,
+        ax=ax[1]
+    )
+    ax[0].set_xlabel("Years")
+    ax[0].set_ylabel("Page Views")
+    ax[0].set_title("Year-wise Box Plot (Trend)")
+    ax[0].spines["top"].set_linewidth(0.2)
+    ax[0].spines["bottom"].set_linewidth(0.2)
+    ax[0].spines["left"].set_linewidth(0.2)
+    ax[0].spines["right"].set_linewidth(0.2)
+    ax[1].set_xlabel("Months")
+    ax[1].set_ylabel("Page Views")
+    ax[1].set_title("Month-wise Box Plot (Seasonality)")
+    ax[1].spines["top"].set_linewidth(0.2)
+    ax[1].spines["bottom"].set_linewidth(0.2)
+    ax[1].spines["left"].set_linewidth(0.2)
+    ax[1].spines["right"].set_linewidth(0.2)
+    fig.savefig("box_plot.png")
 
     return fig
