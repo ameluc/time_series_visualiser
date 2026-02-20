@@ -8,7 +8,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-10
- Version : 0.5.0
+ Version : 0.7.5
 """
 
 import matplotlib.pyplot as plt
@@ -98,5 +98,40 @@ def draw_line_plot():
     ax.set_xlabel("Date")
     ax.set_ylabel("Page Views")
     fig.savefig("line_plot.png")
+
+    return fig
+
+def draw_bar_plot():
+    """
+     This function draws a bar plot
+     after making some adjustment to the data.
+
+     Returns
+     -------
+         A visualisation figure
+    """
+
+    df_bar = df.copy()
+
+    df_bar["month"] = df_bar["month"].replace(MONTHS_NUM, MONTHS_LITT_FULL)
+    df_bar["month"] = df_bar["month"].astype(
+        pd.CategoricalDtype(categories=MONTHS_LITT_FULL, ordered=True)
+    )
+
+    fig, ax = plt.subplots(figsize=(12, 12), linewidth=0.3)
+
+    sns.barplot(
+        df_bar.groupby(by=["year", "month"]).mean().round(2),
+        palette=PALETTE,
+        x="year",
+        y="value",
+        hue="month",
+        width=0.4,
+        ax=ax
+    )
+    ax.set_xlabel("Years")
+    ax.set_ylabel("Average Page Views")
+    ax.legend().set_title("Months")
+    fig.savefig("bar_plot.png")
 
     return fig
