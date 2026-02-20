@@ -8,5 +8,95 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-10
- Version : 0.0.0
+ Version : 0.5.0
 """
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+from pandas.plotting import register_matplotlib_converters
+
+register_matplotlib_converters()
+
+PATH = "./page_view_time_series_visualiser/fcc-forum-pageviews.csv"
+MONTHS_LITT_FULL = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+]
+MONTHS_LITT_SRT = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+]
+MONTHS_NUM = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
+PALETTE = [
+    "#3a86ff",  # bleu vif
+    "#06d6a0",  # vert vif
+    "#8d99ae",  # gris-bleu clair
+    "#2a9d8f",  # vert-bleu
+    "#e9c46a",  # jaune sable
+    "#ff006e",  # rose-magenta
+    "#264653",  # bleu-gris foncé
+    "#f4a261",  # orange doux
+    "#ffb627",  # jaune doré
+    "#f72585",  # rose vif
+    "#6a4c93",  # violet profond
+    "#e76f51"   # rouge saumon
+]
+
+df = pd.read_csv(
+    PATH,
+    # index_col="date",
+    # parse_dates=["date"],
+    # dtype="int32"
+)
+
+df[["year", "month", "day"]] = df["date"].str.split("-", expand=True)
+df["date"] = pd.to_datetime(df["date"])
+df = df.set_index("date")
+df = df.drop(columns="day")
+df = df[
+    (df["value"] >= df["value"].quantile(0.025)) &
+    (df["value"] <= df["value"].quantile(0.975))
+]
+df["value"] = df["value"].astype("int32")
+df["year"] = df["year"].astype("int32")
+
+def draw_line_plot():
+    """
+     This function draws a line plot
+     after making some adjustment to the data.
+
+     Returns
+     -------
+         A visualisation figure
+    """
+
+    fig, ax = plt.subplots(figsize=(12, 4), linewidth=0.3)
+
+    sns.lineplot(df, legend=False, ax=ax)
+    ax.set_title("Daily freeCodeCamp Forum Page Views 5/2016-12/2019")
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Page Views")
+    fig.savefig("line_plot.png")
+
+    return fig
