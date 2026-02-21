@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.9.5
+ Version : 1.0.0
 """
 
 import unittest
@@ -323,6 +323,23 @@ class BoxPlotTestCase(unittest.TestCase):
         actual = self.ax2.get_title()
         expected = "Month-wise Box Plot (Seasonality)"
         info = "Expected box plot 2 title to be 'Month-wise Box Plot (Seasonality)'"
+
+        self.assertEqual(actual, expected, info)
+
+    def test_box_plot_number_of_boxes(self):
+        """
+         This test checks the number of boxes.
+        """
+
+        actual = len(self.ax1.lines) / 6 # Every box has 6 lines
+        expected = 4
+        info = "Expected four boxes in box plot 1"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = len(self.ax2.lines) / 6 # Every box has 6 lines
+        expected = 12
+        info = "Expected 12 boxes in box plot 2"
 
         self.assertEqual(actual, expected, info)
 
