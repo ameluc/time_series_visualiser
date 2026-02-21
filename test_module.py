@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.8.5
+ Version : 0.9.0
 """
 
 import unittest
@@ -187,6 +187,125 @@ class BoxPlotTestCase(unittest.TestCase):
         actual = len(self.fig.get_axes())
         expected = 2
         info = "Expected two box plots in figure."
+
+        self.assertEqual(actual, expected, info)
+
+    def test_box_plot_labels(self):
+        """
+         This test checks the values of the labels.
+        """
+
+        actual = self.ax1.get_xlabel()
+        expected = "Year"
+        info = "Expected box plot 1 xlabel to be 'Year'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax1.get_ylabel()
+        expected = "Page Views"
+        info = "Expected box plot 1 ylabel to be 'Page Views'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax2.get_xlabel()
+        expected = "Month"
+        info = "Expected box plot 2 xlabel to be 'Month'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax2.get_ylabel()
+        expected = "Page Views"
+        info = "Expected box plot 2 ylabel to be 'Page Views'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = [
+            label.get_text()
+            for label in self.ax1.get_xaxis().get_majorticklabels()
+        ]
+        expected = [
+            "2016",
+            "2017",
+            "2018",
+            "2019"
+        ]
+        info = """
+            Expected box plot 1 secondary labels to be
+            \"2016\",
+            \"2017\",
+            \"2018\",
+            \"2019\"
+        """
+
+        self.assertEqual(actual, expected, info)
+
+        actual = [
+            label.get_text()
+            for label in self.ax2.get_xaxis().get_majorticklabels()
+        ]
+        expected = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ]
+        info = """
+            Expected box plot 2 secondary labels to be
+            \"Jan\",
+            \"Feb\",
+            \"Mar\",
+            \"Apr\",
+            \"May\",
+            \"Jun\",
+            \"Jul\",
+            \"Aug\",
+            \"Sep\",
+            \"Oct\",
+            \"Nov\",
+            \"Dec\"
+        """
+
+        self.assertEqual(actual, expected, info)
+
+        actual = [
+            label.get_text()
+            for label in self.ax1.get_yaxis().get_majorticklabels()
+        ]
+        expected = [
+            "0",
+            "20000",
+            "40000",
+            "60000",
+            "80000",
+            "100000",
+            "120000",
+            "140000",
+            "160000",
+            "180000",
+            "200000"
+        ]
+        info = """
+            Expected box plot 1 secondary labels to be
+            \"0\",
+            \"20000\",
+            \"40000\",
+            \"60000\",
+            \"80000\",
+            \"100000\",
+            \"120000\",
+            \"140000\",
+            \"160000\",
+            \"180000\",
+            \"200000\"
+        """
 
         self.assertEqual(actual, expected, info)
 
