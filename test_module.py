@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.7.5
+ Version : 0.8.5
 """
 
 import unittest
@@ -166,6 +166,27 @@ class BarPlotTestCase(unittest.TestCase):
         # expected = 49
         expected = 57
         info = "Expected a different number of bars in bar chart."
+
+        self.assertEqual(actual, expected, info)
+
+class BoxPlotTestCase(unittest.TestCase):
+    """
+     A class to group the unit tests about the box plot visualisation
+    """
+
+    def setUp(self):
+        self.fig = time_series_visualiser.draw_box_plot()
+        self.ax1 = self.fig.axes[0]
+        self.ax2 = self.fig.axes[1]
+
+    def test_box_plot_number(self):
+        """
+         This test checks the number of plots.
+        """
+
+        actual = len(self.fig.get_axes())
+        expected = 2
+        info = "Expected two box plots in figure."
 
         self.assertEqual(actual, expected, info)
 
