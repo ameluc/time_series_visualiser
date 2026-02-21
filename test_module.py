@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.5.0
+ Version : 0.6.5
 """
 
 import unittest
@@ -77,6 +77,42 @@ class LinePlotTestCase(unittest.TestCase):
         actual = len(self.ax.lines[0].get_ydata())
         expected = 1238
         info = "Expected number of data points in line plot to be 1238."
+
+        self.assertEqual(actual, expected, info)
+
+class BarPlotTestCase(unittest.TestCase):
+    """
+     A class to group the unit tests about the bar plot visualisation
+    """
+
+    def setUp(self):
+        self.fig = time_series_visualiser.draw_bar_plot()
+        self.ax = self.fig.axes[0]
+
+    def test_bar_plot_legend_labels(self):
+        """
+         This test checks the values of the legend.
+        """
+
+        actual = [
+            label.get_text()
+            for label in self.ax.get_legend().get_texts()
+        ]
+        expected = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ]
+        info = "Expected bar plot legend labels to be months of the year."
 
         self.assertEqual(actual, expected, info)
 
