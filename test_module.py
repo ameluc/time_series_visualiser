@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.4.5
+ Version : 0.5.0
 """
 
 import unittest
@@ -66,6 +66,17 @@ class LinePlotTestCase(unittest.TestCase):
         actual = self.ax.get_ylabel()
         expected = "Page Views"
         info = "Expected line plot ylabel to be \"Page Views\""
+
+        self.assertEqual(actual, expected, info)
+
+    def test_line_plot_data_quantity(self):
+        """
+         This test checks the number of data points.
+        """
+
+        actual = len(self.ax.lines[0].get_ydata())
+        expected = 1238
+        info = "Expected number of data points in line plot to be 1238."
 
         self.assertEqual(actual, expected, info)
 
