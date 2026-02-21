@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.6.5
+ Version : 0.7.0
 """
 
 import unittest
@@ -113,6 +113,43 @@ class BarPlotTestCase(unittest.TestCase):
             "December"
         ]
         info = "Expected bar plot legend labels to be months of the year."
+
+        self.assertEqual(actual, expected, info)
+
+    def test_bar_plot_labels(self):
+        """
+         This test checks the values of labels.
+        """
+
+        actual = self.ax.get_xlabel()
+        expected = "Years"
+        info = "Expected bar plot xlabel to be 'Years'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax.get_ylabel()
+        expected = "Average Page Views"
+        info = "Expected bar plot ylabel to be 'Average Page Views'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = [
+            label.get_text()
+            for label in self.ax.get_xaxis().get_majorticklabels()
+        ]
+        expected = [
+            "2016",
+            "2017",
+            "2018",
+            "2019"
+        ]
+        info = """
+            Expected bar plot secondary labels to be
+            \"2016\",
+            \"2017\",
+            \"2018\",
+            \"2019\"
+        """
 
         self.assertEqual(actual, expected, info)
 
