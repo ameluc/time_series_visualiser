@@ -7,8 +7,8 @@
  page view counts data.
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
- Date : 2026-02-10
- Version : 1.0.0
+ Date : 2026-02-19
+ Version : 1.5.0
 """
 
 import matplotlib.pyplot as plt
@@ -18,7 +18,21 @@ from pandas.plotting import register_matplotlib_converters
 
 register_matplotlib_converters()
 
-PATH = "./page_view_time_series_visualiser/fcc-forum-pageviews.csv"
+DATA_PATH = "./fcc-forum-pageviews.csv"
+COLOR_PALETTE = [
+    "#3a86ff",  # bleu vif
+    "#06d6a0",  # vert vif
+    "#8d99ae",  # gris-bleu clair
+    "#2a9d8f",  # vert-bleu
+    "#e9c46a",  # jaune sable
+    "#ff006e",  # rose-magenta
+    "#264653",  # bleu-gris foncé
+    "#f4a261",  # orange doux
+    "#ffb627",  # jaune doré
+    "#f72585",  # rose vif
+    "#6a4c93",  # violet profond
+    "#e76f51"   # rouge saumon
+]
 MONTHS_LITT_FULL = [
     "January",
     "February",
@@ -33,7 +47,7 @@ MONTHS_LITT_FULL = [
     "November",
     "December"
 ]
-MONTHS_LITT_SRT = [
+MONTHS_LITT_SHORT = [
     "Jan",
     "Feb",
     "Mar",
@@ -47,28 +61,22 @@ MONTHS_LITT_SRT = [
     "Nov",
     "Dec"
 ]
-MONTHS_NUM = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
-PALETTE = [
-    "#3a86ff",  # bleu vif
-    "#06d6a0",  # vert vif
-    "#8d99ae",  # gris-bleu clair
-    "#2a9d8f",  # vert-bleu
-    "#e9c46a",  # jaune sable
-    "#ff006e",  # rose-magenta
-    "#264653",  # bleu-gris foncé
-    "#f4a261",  # orange doux
-    "#ffb627",  # jaune doré
-    "#f72585",  # rose vif
-    "#6a4c93",  # violet profond
-    "#e76f51"   # rouge saumon
+MONTHS_NUM = [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
 ]
 
-df = pd.read_csv(
-    PATH,
-    # index_col="date",
-    # parse_dates=["date"],
-    # dtype="int32"
-)
+df = pd.read_csv(DATA_PATH)
 
 df[["year", "month", "day"]] = df["date"].str.split("-", expand=True)
 df["date"] = pd.to_datetime(df["date"])
@@ -91,12 +99,16 @@ def draw_line_plot():
          A visualisation figure
     """
 
-    fig, ax = plt.subplots(figsize=(12, 4), linewidth=0.3)
+    fig, ax = plt.subplots(figsize=(12, 4))
 
-    sns.lineplot(df, legend=False, ax=ax)
     ax.set_title("Daily freeCodeCamp Forum Page Views 5/2016-12/2019")
     ax.set_xlabel("Date")
     ax.set_ylabel("Page Views")
+    ax.spines["top"].set_linewidth(0.2)
+    ax.spines["bottom"].set_linewidth(0.5)
+    ax.spines["left"].set_linewidth(0.5)
+    ax.spines["right"].set_linewidth(0.2)
+    sns.lineplot(df, legend=False, ax=ax)
     fig.savefig("line_plot.png")
 
     return fig
@@ -118,20 +130,24 @@ def draw_bar_plot():
         pd.CategoricalDtype(categories=MONTHS_LITT_FULL, ordered=True)
     )
 
-    fig, ax = plt.subplots(figsize=(12, 12), linewidth=0.3)
+    fig, ax = plt.subplots(figsize=(12, 8))
 
+    ax.set_xlabel("Years")
+    ax.set_ylabel("Average Page Views")
+    ax.spines["top"].set_linewidth(0.2)
+    ax.spines["bottom"].set_linewidth(0.5)
+    ax.spines["left"].set_linewidth(0.5)
+    ax.spines["right"].set_linewidth(0.2)
     sns.barplot(
         df_bar.groupby(by=["year", "month"]).mean().round(2),
-        palette=PALETTE,
+        palette=COLOR_PALETTE,
         x="year",
         y="value",
         hue="month",
         width=0.4,
         ax=ax
     )
-    ax.set_xlabel("Years")
-    ax.set_ylabel("Average Page Views")
-    ax.legend().set_title("Months")
+    ax.legend(title="Months", loc="upper left")
     fig.savefig("bar_plot.png")
 
     return fig
@@ -148,18 +164,28 @@ def draw_box_plot():
 
     df_box = df.copy()
 
-    df_box["month"] = df_box["month"].replace(MONTHS_NUM, MONTHS_LITT_FULL)
+    df_box["month"] = df_box["month"].replace(MONTHS_NUM, MONTHS_LITT_SHORT)
     df_box["month"] = df_box["month"].astype(
-        pd.CategoricalDtype(categories=MONTHS_LITT_SRT, ordered=True)
+        pd.CategoricalDtype(
+            categories=MONTHS_LITT_SHORT,
+            ordered=True
+        )
     )
     # df_box.reset_index(inplace=True)
     # df_box["year"] = [d.year for d in df_box.date]
     # df_box["month"] = [d.strftime("%b") for d in df_box.date]
 
-    fig, ax = plt.subplots(1, 2, figsize=(24, 6), linewidth=0.3)
+    fig, ax = plt.subplots(1, 2, figsize=(24, 6))
 
+    ax[0].set_xlabel("Year")
+    ax[0].set_ylabel("Page Views")
+    ax[0].set_title("Year-wise Box Plot (Trend)")
+    ax[0].spines["top"].set_linewidth(0.2)
+    ax[0].spines["bottom"].set_linewidth(0.5)
+    ax[0].spines["left"].set_linewidth(0.5)
+    ax[0].spines["right"].set_linewidth(0.2)
     sns.boxplot(
-        df,
+        df_box,
         # palette=palette,
         x="year",
         y="value",
@@ -170,9 +196,16 @@ def draw_box_plot():
         linewidth=0.5,
         ax=ax[0]
     )
+    ax[1].set_xlabel("Month")
+    ax[1].set_ylabel("Page Views")
+    ax[1].set_title("Month-wise Box Plot (Seasonality)")
+    ax[1].spines["top"].set_linewidth(0.2)
+    ax[1].spines["bottom"].set_linewidth(0.5)
+    ax[1].spines["left"].set_linewidth(0.5)
+    ax[1].spines["right"].set_linewidth(0.2)
     sns.boxplot(
-        df,
-        palette=PALETTE,
+        df_box,
+        palette=COLOR_PALETTE,
         x="month",
         y="value",
         # hue="month",
@@ -183,20 +216,6 @@ def draw_box_plot():
         linewidth=0.5,
         ax=ax[1]
     )
-    ax[0].set_xlabel("Years")
-    ax[0].set_ylabel("Page Views")
-    ax[0].set_title("Year-wise Box Plot (Trend)")
-    ax[0].spines["top"].set_linewidth(0.2)
-    ax[0].spines["bottom"].set_linewidth(0.2)
-    ax[0].spines["left"].set_linewidth(0.2)
-    ax[0].spines["right"].set_linewidth(0.2)
-    ax[1].set_xlabel("Months")
-    ax[1].set_ylabel("Page Views")
-    ax[1].set_title("Month-wise Box Plot (Seasonality)")
-    ax[1].spines["top"].set_linewidth(0.2)
-    ax[1].spines["bottom"].set_linewidth(0.2)
-    ax[1].spines["left"].set_linewidth(0.2)
-    ax[1].spines["right"].set_linewidth(0.2)
     fig.savefig("box_plot.png")
 
     return fig
