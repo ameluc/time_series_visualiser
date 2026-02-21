@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.9.0
+ Version : 0.9.5
 """
 
 import unittest
@@ -306,6 +306,23 @@ class BoxPlotTestCase(unittest.TestCase):
             \"180000\",
             \"200000\"
         """
+
+        self.assertEqual(actual, expected, info)
+
+    def test_box_plot_titles(self):
+        """
+         This test checks the values of the titles.
+        """
+
+        actual = self.ax1.get_title()
+        expected = "Year-wise Box Plot (Trend)"
+        info = "Expected box plot 1 title to be 'Year-wise Box Plot (Trend)'"
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax2.get_title()
+        expected = "Month-wise Box Plot (Seasonality)"
+        info = "Expected box plot 2 title to be 'Month-wise Box Plot (Seasonality)'"
 
         self.assertEqual(actual, expected, info)
 
