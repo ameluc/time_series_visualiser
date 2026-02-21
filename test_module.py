@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.2.5
+ Version : 0.4.0
 """
 
 import unittest
@@ -29,6 +29,26 @@ class DataCleaningTestCase(unittest.TestCase):
         actual = int(time_series_visualiser.df["value"].count())
         expected = 1238
         info = "Expected DataFrame count after cleaning to be 1238."
+
+        self.assertEqual(actual, expected, info)
+
+class LinePlotTestCase(unittest.TestCase):
+    """
+     A class to group the unit tests about the line plot visualisation
+    """
+
+    def setUp(self):
+        self.fig = time_series_visualiser.draw_line_plot()
+        self.ax = self.fig.axes[0]
+
+    def test_line_plot_title(self):
+        """
+         This test checks the values of the title.
+        """
+
+        actual = self.ax.get_title()
+        expected = "Daily freeCodeCamp Forum Page Views 5/2016-12/2019"
+        info = f"Expected line plot title to be \"{expected}\""
 
         self.assertEqual(actual, expected, info)
 
