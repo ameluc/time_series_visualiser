@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.4.0
+ Version : 0.4.5
 """
 
 import unittest
@@ -49,6 +49,23 @@ class LinePlotTestCase(unittest.TestCase):
         actual = self.ax.get_title()
         expected = "Daily freeCodeCamp Forum Page Views 5/2016-12/2019"
         info = f"Expected line plot title to be \"{expected}\""
+
+        self.assertEqual(actual, expected, info)
+
+    def test_line_plot_labels(self):
+        """
+         This test checks the values of the label.
+        """
+
+        actual = self.ax.get_xlabel()
+        expected = "Date"
+        info = "Expected line plot xlabel to be \"Date\""
+
+        self.assertEqual(actual, expected, info)
+
+        actual = self.ax.get_ylabel()
+        expected = "Page Views"
+        info = "Expected line plot ylabel to be \"Page Views\""
 
         self.assertEqual(actual, expected, info)
 
