@@ -7,7 +7,7 @@
 
  Author : Améluc Ahognidjè <ameluc.ahognidje@protonmail.com>
  Date : 2026-02-19
- Version : 0.7.0
+ Version : 0.7.5
 """
 
 import unittest
@@ -150,6 +150,22 @@ class BarPlotTestCase(unittest.TestCase):
             \"2018\",
             \"2019\"
         """
+
+        self.assertEqual(actual, expected, info)
+
+    def test_bar_plot_number_of_bars(self):
+        """
+         This test checks the number of bars.
+        """
+
+        actual = len([
+            rect
+            for rect in self.ax.get_children()
+            if isinstance(rect, mpl.patches.Rectangle)
+        ])
+        # expected = 49
+        expected = 57
+        info = "Expected a different number of bars in bar chart."
 
         self.assertEqual(actual, expected, info)
 
